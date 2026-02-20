@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Come Back, My Princess</title>
+    <style>
+        /* CSS Section */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #fff0f3; /* ពណ៌ផ្កាឈូកស្រាល */
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        #runaway-btn {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            position: absolute;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        /* បេះដូងហោះ */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            animation: moveUp 2s linear forwards;
+            z-index: 5;
+        }
+
+        @keyframes moveUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-150px) scale(1.5); opacity: 0; }
+        }
+
+        h1 {
+            color: #ff4d6d;
+            text-align: center;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>I'm waiting for you...</h1>
+    <button id="runaway-btn">Come back, my princess?</button>
+
+    <script>
+        /* JavaScript Section */
+        const button = document.getElementById("runaway-btn");
+        let currentScale = 1.0;
+
+        const messages = [
+            "Come back, my princess?",
+            "Please don't go! 🥺",
+            "I miss you so much!",
+            "Don't leave me alone...",
+            "Stay with me? ❤️",
+            "You're too fast! 🏃‍♀️",
+            "Give me one more chance? 🙏",
+            "I'm sorry! 😭"
+        ];
+
+        // មុខងារបង្កើតបេះដូង
+        function createHearts() {
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement("div");
+                heart.classList.add("heart");
+                heart.innerHTML = "❤️";
+                const rect = button.getBoundingClientRect();
+                heart.style.left = (rect.left + Math.random() * rect.width) + "px";
+                heart.style.top = rect.top + "px";
+                heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2000);
+            }
+        }
+
+        // ពេល Mouse ជិតប៊ូតុង
+        button.addEventListener("mouseover", function() {
+            const top = Math.floor(Math.random() * (window.innerHeight - this.offsetHeight));
+            const left = Math.floor(Math.random() * (window.innerWidth - this.offsetWidth));
+
+            if (currentScale > 0.4) {
+                currentScale -= 0.08; // បន្ថយទំហំម្តងបន្តិចៗ
+            }
+
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            button.innerText = randomMessage;
+            button.style.top = top + "px";
+            button.style.left = left + "px";
+            button.style.transform = `scale(${currentScale})`;
+        });
+
+        // ពេលចុចបានសម្រេច
+        button.addEventListener("click", function() {
+            createHearts();
+            setTimeout(() => {
+                alert("Finally! My princess is back! ❤️✨ I love you!");
+                currentScale = 1.0;
+                button.innerText = "Come back, my princess?";
+                button.style.transform = `scale(1)`;
+            }, 100);
+        });
+    </script>
+</body>
+</html>
